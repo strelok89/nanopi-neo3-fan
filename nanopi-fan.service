@@ -1,0 +1,13 @@
+[Unit]
+Description=NanoPi NEO3 PWM Fan Speed Control
+After=local-fs.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/nanopi-fan
+ExecStart=/usr/local/bin/nanopi-fan
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
